@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Artist Studio - App de Dibujo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 Artist Studio</h1>
+            <p class="subtitle">Tu estudio de dibujo digital</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Toolbar Left -->
+            <aside class="toolbar-left">
+                <h3>Herramientas</h3>
+                
+                <!-- Drawing Tools -->
+                <div class="tool-group">
+                    <label>Herramientas de Dibujo</label>
+                    <button class="tool-btn active" data-tool="pencil" title="Lápiz (P)">
+                        ✏️ Lápiz
+                    </button>
+                    <button class="tool-btn" data-tool="eraser" title="Borrador (E)">
+                        🧹 Borrador
+                    </button>
+                    <button class="tool-btn" data-tool="line" title="Línea (L)">
+                        📏 Línea
+                    </button>
+                </div>
+
+                <!-- Shapes -->
+                <div class="tool-group">
+                    <label>Formas</label>
+                    <button class="tool-btn" data-tool="rectangle" title="Rectángulo (R)">
+                        ⬜ Rectángulo
+                    </button>
+                    <button class="tool-btn" data-tool="circle" title="Círculo (C)">
+                        ⭕ Círculo
+                    </button>
+                    <button class="tool-btn" data-tool="triangle" title="Triángulo (T)">
+                        🔺 Triángulo
+                    </button>
+                </div>
+
+                <!-- Advanced Tools -->
+                <div class="tool-group">
+                    <label>Herramientas Avanzadas</label>
+                    <button class="tool-btn" data-tool="text" title="Texto">
+                        📝 Texto
+                    </button>
+                    <button class="tool-btn" data-tool="fill" title="Llenar">
+                        🪣 Llenar
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Canvas Area -->
+            <section class="canvas-container">
+                <canvas id="drawingCanvas"></canvas>
+            </section>
+
+            <!-- Toolbar Right -->
+            <aside class="toolbar-right">
+                <h3>Opciones</h3>
+
+                <!-- Color Picker -->
+                <div class="option-group">
+                    <label for="colorPicker">Color</label>
+                    <input type="color" id="colorPicker" value="#000000">
+                    <div class="color-presets">
+                        <div class="color-preset" data-color="#000000" title="Negro"></div>
+                        <div class="color-preset" data-color="#FF0000" title="Rojo"></div>
+                        <div class="color-preset" data-color="#00FF00" title="Verde"></div>
+                        <div class="color-preset" data-color="#0000FF" title="Azul"></div>
+                        <div class="color-preset" data-color="#FFFF00" title="Amarillo"></div>
+                        <div class="color-preset" data-color="#FF00FF" title="Magenta"></div>
+                        <div class="color-preset" data-color="#00FFFF" title="Cian"></div>
+                        <div class="color-preset" data-color="#FFFFFF" title="Blanco"></div>
+                    </div>
+                </div>
+
+                <!-- Brush Size -->
+                <div class="option-group">
+                    <label for="brushSize">Grosor: <span id="sizeDisplay">3</span>px</label>
+                    <input type="range" id="brushSize" min="1" max="50" value="3">
+                </div>
+
+                <!-- Opacity -->
+                <div class="option-group">
+                    <label for="opacity">Opacidad: <span id="opacityDisplay">100</span>%</label>
+                    <input type="range" id="opacity" min="0" max="100" value="100">
+                </div>
+
+                <!-- Actions -->
+                <div class="option-group">
+                    <label>Acciones</label>
+                    <button id="undoBtn" class="action-btn">↩️ Deshacer</button>
+                    <button id="redoBtn" class="action-btn">↪️ Rehacer</button>
+                    <button id="clearBtn" class="action-btn danger">🗑️ Limpiar</button>
+                </div>
+
+                <!-- Save/Export -->
+                <div class="option-group">
+                    <label>Guardar</label>
+                    <button id="saveBtn" class="action-btn success">💾 Guardar Imagen</button>
+                    <button id="downloadBtn" class="action-btn success">📥 Descargar PNG</button>
+                </div>
+
+                <!-- Layers -->
+                <div class="option-group">
+                    <label for="toggleLayers">Capas</label>
+                    <button id="toggleLayers" class="action-btn">📚 Mostrar Capas</button>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Layers Panel (Hidden by default) -->
+        <div id="layersPanel" class="layers-panel hidden">
+            <h3>Capas</h3>
+            <div id="layersList" class="layers-list"></div>
+            <button id="addLayerBtn" class="action-btn">+ Nueva Capa</button>
+        </div>
+
+        <!-- Tutorial Modal -->
+        <div id="tutorialModal" class="modal hidden">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>📚 Tutorial</h2>
+                <div id="tutorialContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
